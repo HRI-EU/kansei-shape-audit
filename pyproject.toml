@@ -1,0 +1,38 @@
+[project]
+name = "kansei-shape-audit"
+version = "1.0.0"
+description = "Cross-model audit of affective (Kansei) semantic controls on untextured 3D shapes"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "pillow",
+    "torch",
+    "torchvision",
+    "transformers",
+    "trimesh",
+    "pyrender",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kansei_audit"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.trust.license]
+extend-exclude = ["data", "results", "work"]

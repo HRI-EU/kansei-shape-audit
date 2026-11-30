@@ -1,0 +1,7 @@
+work/
+__pycache__/
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+.ruff_cache/
+*.log

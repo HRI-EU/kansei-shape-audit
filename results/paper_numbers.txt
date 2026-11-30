@@ -1,0 +1,256 @@
+== Tier means (Sec. 4.1)
+tier
+geometric     0.441
+affective     0.364
+irrelevant    0.135
+
+== Tier comparisons
+            comparison    CL  KS_D
+affective > irrelevant 0.906 0.704
+geometric > irrelevant 0.949 0.809
+ geometric > affective 0.658 0.331
+
+weakest geometric axis: wide→narrow 0.359
+
+== Encoder agreement, affective axes (App. A)
+          clip  openclip  siglip2  align  flava  qwen
+clip      1.00      0.34     0.41   0.36   0.34  0.39
+openclip  0.34      1.00     0.41   0.35   0.26  0.32
+siglip2   0.41      0.41     1.00   0.47   0.31  0.47
+align     0.36      0.35     0.47   1.00   0.31  0.38
+flava     0.34      0.26     0.31   0.31   1.00  0.35
+qwen      0.39      0.32     0.47   0.38   0.35  1.00
+mean 0.364
+affective mean without OpenCLIP: 0.378
+
+== Encoder subsets
+SigLIP2 + Qwen: {'geometric': 0.484, 'affective': 0.47, 'irrelevant': 0.203}
+CLIP, OpenCLIP, FLAVA: {'geometric': 0.406, 'affective': 0.312, 'irrelevant': 0.121}
+mean agreement with the other five: {'clip': 0.367, 'openclip': 0.336, 'siglip2': 0.415, 'align': 0.373, 'flava': 0.314, 'qwen': 0.381}
+
+== Categories (Sec. 4.2, Fig. 3)
+ category  shared_core    lo    hi  full_vocab  geometric  modern→traditional  elegant→messy  luxurious→cheap  core_rank  full_rank
+      jar        0.510 0.485 0.532       0.529      0.467               0.541          0.522            0.468          1          1
+    chair        0.419 0.391 0.445       0.455      0.469               0.504          0.351            0.401          2          2
+   bottle        0.395 0.369 0.417       0.283      0.389               0.237          0.510            0.437          3          9
+     lamp        0.367 0.343 0.390       0.430      0.475               0.446          0.314            0.342          4          3
+    table        0.351 0.323 0.375       0.376      0.428               0.431          0.398            0.223          5          4
+      car        0.347 0.323 0.368       0.364      0.280               0.240          0.482            0.319          6          5
+     sofa        0.333 0.308 0.354       0.317      0.428               0.365          0.316            0.318          7          7
+    clock        0.314 0.287 0.341       0.292      0.543               0.354          0.319            0.270          8          8
+  cabinet        0.295 0.268 0.319       0.328      0.448               0.414          0.332            0.138          9          6
+bookshelf        0.208 0.185 0.230       0.258      0.485               0.200          0.325            0.100         10         10
+shared core vs full vocabulary: rho = 0.71
+
+== Affective axes, mean over categories
+                        mean  size
+pair                              
+disposable→lasting     0.568     1
+minimalist→ornate      0.530     8
+spacious→compact       0.516     1
+futuristic→vintage     0.501     1
+sporty→sedate          0.460     1
+sleek→bulky            0.444     2
+graceful→clumsy        0.440     2
+classic→trendy         0.429     1
+industrial→domestic    0.427     1
+delicate→robust        0.427     4
+aggressive→friendly    0.395     1
+elegant→messy          0.387    10
+decorative→practical   0.377     1
+plush→rigid            0.377     2
+modern→traditional     0.373    10
+futuristic→retro       0.354     1
+smooth→rugged          0.351     2
+opulent→austere        0.337     1
+massive→airy           0.336     1
+stable→wobbly          0.329     4
+luxurious→cheap        0.302    10
+relaxed→sporty         0.289     1
+spacious→cramped       0.282     2
+formal→casual          0.271     1
+masculine→feminine     0.236     1
+robust→fragile         0.222     1
+eco-friendly→wasteful  0.203     1
+sturdy→fragile         0.189     2
+natural→artificial     0.139     1
+creative→conventional  0.130     1
+lightweight→heavy      0.126     1
+stylish→dowdy          0.048     1
+
+== Split-half reliability by category
+            conv  conv_dis  reliability
+category                               
+bookshelf  0.258     0.437        0.619
+cabinet    0.328     0.492        0.647
+table      0.376     0.514        0.709
+sofa       0.317     0.425        0.715
+car        0.364     0.480        0.722
+clock      0.292     0.375        0.750
+chair      0.455     0.529        0.827
+lamp       0.430     0.489        0.856
+bottle     0.283     0.315        0.880
+jar        0.529     0.577        0.888
+reliability vs raw 0.47, vs corrected 0.10
+
+== Table 2
+             conv  conv_dis
+tier                       
+geometric   0.441     0.548
+affective   0.364     0.464
+irrelevant  0.135     0.184
+
+== Variation-subspace alignment (Sec. 4.3)
+geometric: rho = 0.782 (p = 1.4e-15), var ~ conv 0.761, A_p ~ var 0.744
+affective: rho = 0.720 (p = 1.1e-13), var ~ conv 0.738, A_p ~ var 0.769
+irrelevant: rho = 0.237 (p = 7.3e-04), var ~ conv 0.293, A_p ~ var 0.428
+affective A_p max 1.11e-02
+partial affective: rho = 0.471 (p = 1.4e-05)
+partial geometric: rho = 0.531 (p = 2.2e-06)
+partial irrelevant: rho = 0.148 (p = 3.7e-02)
+ category  all_tiers  affective  affective_p
+    chair      0.819      0.650        0.058
+     lamp      0.869      0.857        0.014
+   bottle      0.761      0.976        0.000
+    table      0.836      0.571        0.180
+     sofa      0.734      0.714        0.047
+      jar      0.799      0.833        0.010
+    clock      0.735      0.750        0.052
+      car      0.659      0.857        0.007
+  cabinet      0.768      0.905        0.002
+bookshelf      0.743      0.667        0.071
+
+random directions (n = 78): A_p mean 8.6e-04, rho -0.05 (p = 0.65), convergence 0.002
+
+== Geometric vs affective by category
+           geometric  full_vocab
+category                        
+jar             0.47        0.53
+chair           0.47        0.45
+bottle          0.39        0.28
+lamp            0.47        0.43
+table           0.43        0.38
+car             0.28        0.36
+sofa            0.43        0.32
+clock           0.54        0.29
+cabinet         0.45        0.33
+bookshelf       0.49        0.26
+
+== Table 3
+          affective_within  affective_x_geometric
+encoder                                          
+align                 0.09                   0.07
+clip                  0.10                   0.08
+flava                 0.12                   0.10
+openclip              0.09                   0.09
+qwen                  0.14                   0.11
+siglip2               0.10                   0.06
+simple-complex x minimalist-ornate: mean 0.24, max 0.42
+
+== Table 4
+held_out
+flava       0.67
+openclip    0.69
+qwen        0.74
+clip        0.75
+align       0.76
+siglip2     0.80
+overall 0.72
+
+== Object specificity (Sec. 4.4)
+own_vocab:
+ own_mean  foreign_mean  n_own  n_foreign   CL   p  own_gt_foreign reversed
+    0.371         0.267     48        242 0.68 0.0               9   bottle
+own_home:
+ own_mean  foreign_mean  n_own  n_foreign    CL     p  own_gt_foreign             reversed
+    0.347         0.277     29        261 0.635 0.009               6 bottle, clock, table
+
+== Encoder ensembles
+ k       tier  split_agreement  spearman_brown
+ 1  geometric            0.441           0.441
+ 1  affective            0.364           0.364
+ 1 irrelevant            0.135           0.135
+ 2  geometric            0.586           0.612
+ 2  affective            0.505           0.534
+ 2 irrelevant            0.221           0.238
+ 3  geometric            0.671           0.703
+ 3  affective            0.598           0.632
+ 3 irrelevant            0.294           0.319
+
+== Leave-one-out
+      tier  full  pair_min  pair_max  n_pairs  cat_min  cat_max
+ geometric 0.441     0.410     0.455        7    0.430    0.459
+ affective 0.364     0.345     0.373       32    0.345    0.376
+irrelevant 0.135     0.129     0.140       20    0.130    0.139
+
+== Admission rule: {'suitable': 42, 'withheld': 23, 'provisional': 13}
+
+== Check against the paper
+ok   tier mean geometric: 0.4411 (paper 0.441)
+ok   tier mean affective: 0.3642 (paper 0.364)
+ok   tier mean irrelevant: 0.1349 (paper 0.135)
+ok   CL affective > irrelevant: 0.9062 (paper 0.906)
+ok   KS affective > irrelevant: 0.704 (paper 0.7)
+ok   CL geometric > irrelevant: 0.9494 (paper 0.949)
+ok   KS geometric > irrelevant: 0.8093 (paper 0.81)
+ok   CL geometric > affective: 0.6581 (paper 0.658)
+ok   KS geometric > affective: 0.3311 (paper 0.33)
+ok   CLIP-OpenCLIP: 0.3375 (paper 0.34)
+ok   SigLIP2-Qwen: 0.47 (paper 0.47)
+ok   affective without OpenCLIP: 0.3785 (paper 0.38)
+ok   shared core min (bookshelf): 0.208 (paper 0.21)
+ok   shared core max (jar): 0.5101 (paper 0.51)
+ok   full vocabulary min: 0.2575 (paper 0.26)
+ok   full vocabulary max: 0.5287 (paper 0.53)
+ok   shared core vs full rho: 0.7091 (paper 0.71)
+ok   axis minimalist→ornate: 0.5298 (paper 0.53)
+ok   axis elegant→messy: 0.3868 (paper 0.39)
+ok   axis luxurious→cheap: 0.3016 (paper 0.3)
+ok   axis masculine→feminine: 0.2362 (paper 0.24)
+ok   axis natural→artificial: 0.1394 (paper 0.14)
+ok   mean reliability: 0.7614 (paper 0.76)
+ok   reliability bookshelf: 0.6192 (paper 0.62)
+ok   reliability jar: 0.8881 (paper 0.89)
+ok   reliability vs raw: 0.4667 (paper 0.47)
+ok   reliability vs corrected: 0.103 (paper 0.1)
+ok   corrected min: 0.3149 (paper 0.31)
+ok   corrected max: 0.5772 (paper 0.58)
+ok   Table 2 corrected geometric: 0.5484 (paper 0.548)
+ok   Table 2 corrected affective: 0.4644 (paper 0.464)
+ok   Table 2 corrected irrelevant: 0.1841 (paper 0.184)
+ok   alignment geometric: 0.7816 (paper 0.78)
+ok   alignment affective: 0.7196 (paper 0.72)
+ok   alignment irrelevant: 0.237 (paper 0.24)
+ok   partial alignment affective: 0.471 (paper 0.47)
+ok   partial alignment geometric: 0.5313 (paper 0.53)
+ok   partial alignment irrelevant: 0.1478 (paper 0.15)
+ok   within-category min (all tiers): 0.6594 (paper 0.66)
+ok   within-category max (all tiers): 0.8689 (paper 0.87)
+ok   within-category affective median: 0.7917 (paper 0.79)
+ok   random rho: -0.05176 (paper -0.05)
+ok   random p: 0.6527 (paper 0.65)
+ok   random convergence: 0.002401 (paper 0.002)
+ok   simple x minimalist mean: 0.2424 (paper 0.24)
+ok   simple x minimalist max: 0.4183 (paper 0.42)
+ok   sixth encoder overall: 0.7235 (paper 0.72)
+ok   sixth encoder flava: 0.6729 (paper 0.67)
+ok   sixth encoder openclip: 0.6878 (paper 0.69)
+ok   sixth encoder qwen: 0.739 (paper 0.74)
+ok   sixth encoder clip: 0.7497 (paper 0.75)
+ok   sixth encoder align: 0.759 (paper 0.76)
+ok   sixth encoder siglip2: 0.803 (paper 0.8)
+ok   specificity own: 0.347 (paper 0.35)
+ok   specificity foreign: 0.2773 (paper 0.28)
+ok   specificity CL: 0.635 (paper 0.63)
+ok   ensemble affective: 0.5977 (paper 0.598)
+ok   ensemble irrelevant: 0.2945 (paper 0.294)
+ok   ensemble geometric: 0.6709 (paper 0.671)
+ok   LOO pair min: 0.3453 (paper 0.345)
+ok   LOO pair max: 0.3735 (paper 0.373)
+ok   LOO category min: 0.3454 (paper 0.345)
+ok   LOO category max: 0.3764 (paper 0.376)
+ok   admission suitable: 42 (paper 42)
+ok   admission provisional: 13 (paper 13)
+ok   admission withheld: 23 (paper 23)
+
+66/66 match
