@@ -114,7 +114,25 @@ ax2.scatter(cats.full_vocab, y, s=18, facecolors="white", edgecolors="#2b2b2b", 
 ax2.set_yticks(y)
 ax2.set_yticklabels([])
 ax2.set_ylim(len(cats) - 0.5, -0.5)
-ax2.set_xlabel(r"Mean convergence $\bar{\rho}$")
+ax2.set_xlim(0, 0.6)
+ax2.set_xlabel(r"Category mean $\bar{\rho}$")
+ax2.legend(
+    handles=[
+        Line2D([], [], color=NULL, ls="--", lw=1.0, label="irrelevant null"),
+        Line2D(
+            [],
+            [],
+            marker="o",
+            ls="none",
+            markerfacecolor="white",
+            markeredgecolor="#2b2b2b",
+            label="full-vocabulary",
+        ),
+    ],
+    loc="upper center",
+    bbox_to_anchor=(0.5, -0.2),
+    frameon=False,
+)
 ax2.spines[["top", "right"]].set_visible(False)
 fig.savefig(FIG_DIR / "fig_audit_marginal_combined.pdf")
 
