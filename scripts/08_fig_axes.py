@@ -14,7 +14,7 @@ from kansei_audit.config import ARROW, ENCODERS, FIG_DIR, RENDER_DIR, object_ids
 
 CATEGORY = "chair"
 ENCODER = "qwen"
-VIEW = int(sys.argv[2]) if len(sys.argv) > 2 else 6
+VIEW = int(sys.argv[2]) if len(sys.argv) > 2 else 5
 ROWS = [
     ("boxy→curvy", "#2F6FB5"),
     ("modern→traditional", "#C2661C"),
