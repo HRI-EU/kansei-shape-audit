@@ -3,6 +3,7 @@ name = "kansei-shape-audit"
 version = "1.0.0"
 description = "Cross-model audit of affective (Kansei) semantic controls on untextured 3D shapes"
 readme = "README.md"
+license = "BSD-3-Clause"
 requires-python = "==3.11.*"
 dependencies = [
     "numpy==1.26.4",
