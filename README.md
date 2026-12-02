@@ -73,6 +73,16 @@ Mapping to the paper:
 - Ensembles and leave-one-out: `results/ensembles.csv`
 - Admission rule and Table 8: `results/affective_controls.csv`
 
+## Acknowledgement
+
+<img src="docs/eu_funded.png" alt="Funded by the European Union" height="60">
+
+This work has received funding from the European Union's Horizon Europe research and innovation
+programme under the Marie Skłodowska-Curie grant agreement No 101226927 (GenAIDE,
+https://www.genaide.eu). Views and opinions expressed are however those of the author(s) only and
+do not necessarily reflect those of the European Union or the European Research Executive Agency
+(REA). Neither the European Union nor the granting authority can be held responsible for them.
+
 ## Authors
 
 Luca Bux, Thiago Rios and Stefan Menzel (Honda Research Institute Europe GmbH), Ingo Scholtes
