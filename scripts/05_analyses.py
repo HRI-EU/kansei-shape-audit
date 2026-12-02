@@ -235,9 +235,10 @@ out(f"\n[5.1] admission rule: {counts.to_dict()}")
 for k, v in [("suitable", 42), ("provisional", 13), ("withheld", 23)]:
     check(f"admission {k}", counts.get(k, 0), v, 0)
 
-out("\n[check] code vs paper")
-out(f"{'':<36} {'code':>8} {'paper':>8}")
-for name, value, paper, ok in checks:
-    out(f"{name:<36} {value:>8.4g} {paper:>8} {'' if ok else 'DIFF'}".rstrip())
-out(f"\n{sum(c[3] for c in checks)}/{len(checks)} match")
 (RESULTS_DIR / "paper_numbers.txt").write_text("\n".join(lines) + "\n")
+
+print("\n[check] code vs paper")
+print(f"{'':<36} {'code':>8} {'paper':>8}")
+for name, value, paper, ok in checks:
+    print(f"{name:<36} {value:>8.4g} {paper:>8} {'' if ok else 'DIFF'}".rstrip())
+print(f"\n{sum(c[3] for c in checks)}/{len(checks)} match")
