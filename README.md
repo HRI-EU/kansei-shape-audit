@@ -80,4 +80,4 @@ Luca Bux, Thiago Rios and Stefan Menzel (Honda Research Institute Europe GmbH), 
 
 ## License
 
-BSD-3-Clause, see `LICENSE`. ShapeNet is subject to its own terms of use and is not part of this repository.
+Copyright Honda Research Institute Europe GmbH, released under the BSD-3-Clause license (see `LICENSE`). The ShapeNet 3D models are not part of this repository and have their own terms of use.
