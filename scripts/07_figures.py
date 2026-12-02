@@ -1,3 +1,15 @@
+#
+#  Copyright (c) 2026
+#  Honda Research Institute Europe GmbH
+#  Carl-Legien-Str. 30
+#  63073 Offenbach/Main
+#  Germany
+#
+#  UNPUBLISHED PROPRIETARY MATERIAL.
+#  ALL RIGHTS RESERVED.
+#
+#  SPDX-License-Identifier: LicenseRef-Proprietary
+#
 """Figures 2-4 and the 78-control table (Table 6) from the files in results/."""
 
 from __future__ import annotations

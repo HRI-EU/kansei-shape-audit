@@ -1,3 +1,15 @@
+#
+#  Copyright (c) 2026
+#  Honda Research Institute Europe GmbH
+#  Carl-Legien-Str. 30
+#  63073 Offenbach/Main
+#  Germany
+#
+#  UNPUBLISHED PROPRIETARY MATERIAL.
+#  ALL RIGHTS RESERVED.
+#
+#  SPDX-License-Identifier: LicenseRef-Proprietary
+#
 """Draw the ShapeNet sample (500 per category, seed 42).
 
 The object IDs used in the paper are already in data/object_ids/. Objects that failed to

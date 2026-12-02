@@ -1,3 +1,15 @@
+#
+#  Copyright (c) 2026
+#  Honda Research Institute Europe GmbH
+#  Carl-Legien-Str. 30
+#  63073 Offenbach/Main
+#  Germany
+#
+#  UNPUBLISHED PROPRIETARY MATERIAL.
+#  ALL RIGHTS RESERVED.
+#
+#  SPDX-License-Identifier: LicenseRef-Proprietary
+#
 from __future__ import annotations
 
 from kansei_audit.analyses import admission, load_table, tier_means

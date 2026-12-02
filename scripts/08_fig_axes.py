@@ -1,3 +1,15 @@
+#
+#  Copyright (c) 2026
+#  Honda Research Institute Europe GmbH
+#  Carl-Legien-Str. 30
+#  63073 Offenbach/Main
+#  Germany
+#
+#  UNPUBLISHED PROPRIETARY MATERIAL.
+#  ALL RIGHTS RESERVED.
+#
+#  SPDX-License-Identifier: LicenseRef-Proprietary
+#
 """Figure 1: the 3 lowest and 3 highest scoring chairs on one axis per tier (Qwen3-VL-Embedding)."""
 
 from __future__ import annotations
