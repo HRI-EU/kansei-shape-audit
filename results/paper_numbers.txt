@@ -1,10 +1,10 @@
-== Tier means (Sec. 4.1)
+[4.1] tier means
 tier
 geometric     0.441
 affective     0.364
 irrelevant    0.135
 
-== Tier comparisons
+[4.1] tier comparisons
             comparison    CL  KS_D
 affective > irrelevant 0.906 0.704
 geometric > irrelevant 0.949 0.809
@@ -12,7 +12,7 @@ geometric > irrelevant 0.949 0.809
 
 weakest geometric axis: wide→narrow 0.359
 
-== Encoder agreement, affective axes (App. A)
+[App. A] encoder agreement, affective axes
           clip  openclip  siglip2  align  flava  qwen
 clip      1.00      0.34     0.41   0.36   0.34  0.39
 openclip  0.34      1.00     0.41   0.35   0.26  0.32
@@ -23,12 +23,12 @@ qwen      0.39      0.32     0.47   0.38   0.35  1.00
 mean 0.364
 affective mean without OpenCLIP: 0.378
 
-== Encoder subsets
+[4.1] encoder subsets
 SigLIP2 + Qwen: {'geometric': 0.484, 'affective': 0.47, 'irrelevant': 0.203}
 CLIP, OpenCLIP, FLAVA: {'geometric': 0.406, 'affective': 0.312, 'irrelevant': 0.121}
 mean agreement with the other five: {'clip': 0.367, 'openclip': 0.336, 'siglip2': 0.415, 'align': 0.373, 'flava': 0.314, 'qwen': 0.381}
 
-== Categories (Sec. 4.2, Fig. 3)
+[4.2] categories (Fig. 3)
  category  shared_core    lo    hi  full_vocab  geometric  modern→traditional  elegant→messy  luxurious→cheap  core_rank  full_rank
       jar        0.510 0.485 0.532       0.529      0.467               0.541          0.522            0.468          1          1
     chair        0.419 0.391 0.445       0.455      0.469               0.504          0.351            0.401          2          2
@@ -42,7 +42,7 @@ mean agreement with the other five: {'clip': 0.367, 'openclip': 0.336, 'siglip2'
 bookshelf        0.208 0.185 0.230       0.258      0.485               0.200          0.325            0.100         10         10
 shared core vs full vocabulary: rho = 0.71
 
-== Affective axes, mean over categories
+[4.2] affective axes, mean over categories
                         mean  size
 pair                              
 disposable→lasting     0.568     1
@@ -78,7 +78,7 @@ creative→conventional  0.130     1
 lightweight→heavy      0.126     1
 stylish→dowdy          0.048     1
 
-== Split-half reliability by category
+[4.2] split-half reliability
             conv  conv_dis  reliability
 category                               
 bookshelf  0.258     0.437        0.619
@@ -93,21 +93,21 @@ bottle     0.283     0.315        0.880
 jar        0.529     0.577        0.888
 reliability vs raw 0.47, vs corrected 0.10
 
-== Table 2
+[Table 2] disattenuated convergence
              conv  conv_dis
 tier                       
 geometric   0.441     0.548
 affective   0.364     0.464
 irrelevant  0.135     0.184
 
-== Variation-subspace alignment (Sec. 4.3)
+[4.3] alignment
 geometric: rho = 0.782 (p = 1.4e-15), var ~ conv 0.761, A_p ~ var 0.744
 affective: rho = 0.720 (p = 1.1e-13), var ~ conv 0.738, A_p ~ var 0.769
 irrelevant: rho = 0.237 (p = 7.3e-04), var ~ conv 0.293, A_p ~ var 0.428
 affective A_p max 1.11e-02
 partial affective: rho = 0.471 (p = 1.4e-05)
 partial geometric: rho = 0.531 (p = 2.2e-06)
-partial irrelevant: rho = 0.148 (p = 3.7e-02)
+partial irrelevant: rho = 0.147 (p = 3.7e-02)
  category  all_tiers  affective  affective_p
     chair      0.819      0.650        0.058
      lamp      0.869      0.857        0.014
@@ -122,7 +122,7 @@ bookshelf      0.743      0.667        0.071
 
 random directions (n = 78): A_p mean 8.6e-04, rho -0.05 (p = 0.65), convergence 0.002
 
-== Geometric vs affective by category
+[4.3] geometric vs affective per category
            geometric  full_vocab
 category                        
 jar             0.47        0.53
@@ -136,7 +136,7 @@ clock           0.54        0.29
 cabinet         0.45        0.33
 bookshelf       0.49        0.26
 
-== Table 3
+[Table 3] direction orthogonality
           affective_within  affective_x_geometric
 encoder                                          
 align                 0.09                   0.07
@@ -147,7 +147,7 @@ qwen                  0.14                   0.11
 siglip2               0.10                   0.06
 simple-complex x minimalist-ornate: mean 0.24, max 0.42
 
-== Table 4
+[Table 4] sixth-encoder prediction
 held_out
 flava       0.67
 openclip    0.69
@@ -157,7 +157,7 @@ align       0.76
 siglip2     0.80
 overall 0.72
 
-== Object specificity (Sec. 4.4)
+[4.4] object specificity
 own_vocab:
  own_mean  foreign_mean  n_own  n_foreign   CL   p  own_gt_foreign reversed
     0.371         0.267     48        242 0.68 0.0               9   bottle
@@ -165,7 +165,7 @@ own_home:
  own_mean  foreign_mean  n_own  n_foreign    CL     p  own_gt_foreign             reversed
     0.347         0.277     29        261 0.635 0.009               6 bottle, clock, table
 
-== Encoder ensembles
+[4.4] encoder ensembles
  k       tier  split_agreement  spearman_brown
  1  geometric            0.441           0.441
  1  affective            0.364           0.364
@@ -177,80 +177,81 @@ own_home:
  3  affective            0.598           0.632
  3 irrelevant            0.294           0.319
 
-== Leave-one-out
+[4.4] leave-one-out
       tier  full  pair_min  pair_max  n_pairs  cat_min  cat_max
  geometric 0.441     0.410     0.455        7    0.430    0.459
  affective 0.364     0.345     0.373       32    0.345    0.376
 irrelevant 0.135     0.129     0.140       20    0.130    0.139
 
-== Admission rule: {'suitable': 42, 'withheld': 23, 'provisional': 13}
+[5.1] admission rule: {'suitable': 42, 'withheld': 23, 'provisional': 13}
 
-== Check against the paper
-ok   tier mean geometric: 0.4411 (paper 0.441)
-ok   tier mean affective: 0.3642 (paper 0.364)
-ok   tier mean irrelevant: 0.1349 (paper 0.135)
-ok   CL affective > irrelevant: 0.9062 (paper 0.906)
-ok   KS affective > irrelevant: 0.704 (paper 0.7)
-ok   CL geometric > irrelevant: 0.9494 (paper 0.949)
-ok   KS geometric > irrelevant: 0.8093 (paper 0.81)
-ok   CL geometric > affective: 0.6581 (paper 0.658)
-ok   KS geometric > affective: 0.3311 (paper 0.33)
-ok   CLIP-OpenCLIP: 0.3375 (paper 0.34)
-ok   SigLIP2-Qwen: 0.47 (paper 0.47)
-ok   affective without OpenCLIP: 0.3785 (paper 0.38)
-ok   shared core min (bookshelf): 0.208 (paper 0.21)
-ok   shared core max (jar): 0.5101 (paper 0.51)
-ok   full vocabulary min: 0.2575 (paper 0.26)
-ok   full vocabulary max: 0.5287 (paper 0.53)
-ok   shared core vs full rho: 0.7091 (paper 0.71)
-ok   axis minimalist→ornate: 0.5298 (paper 0.53)
-ok   axis elegant→messy: 0.3868 (paper 0.39)
-ok   axis luxurious→cheap: 0.3016 (paper 0.3)
-ok   axis masculine→feminine: 0.2362 (paper 0.24)
-ok   axis natural→artificial: 0.1394 (paper 0.14)
-ok   mean reliability: 0.7614 (paper 0.76)
-ok   reliability bookshelf: 0.6192 (paper 0.62)
-ok   reliability jar: 0.8881 (paper 0.89)
-ok   reliability vs raw: 0.4667 (paper 0.47)
-ok   reliability vs corrected: 0.103 (paper 0.1)
-ok   corrected min: 0.3149 (paper 0.31)
-ok   corrected max: 0.5772 (paper 0.58)
-ok   Table 2 corrected geometric: 0.5484 (paper 0.548)
-ok   Table 2 corrected affective: 0.4644 (paper 0.464)
-ok   Table 2 corrected irrelevant: 0.1841 (paper 0.184)
-ok   alignment geometric: 0.7816 (paper 0.78)
-ok   alignment affective: 0.7196 (paper 0.72)
-ok   alignment irrelevant: 0.237 (paper 0.24)
-ok   partial alignment affective: 0.471 (paper 0.47)
-ok   partial alignment geometric: 0.5313 (paper 0.53)
-ok   partial alignment irrelevant: 0.1478 (paper 0.15)
-ok   within-category min (all tiers): 0.6594 (paper 0.66)
-ok   within-category max (all tiers): 0.8689 (paper 0.87)
-ok   within-category affective median: 0.7917 (paper 0.79)
-ok   random rho: -0.05176 (paper -0.05)
-ok   random p: 0.6527 (paper 0.65)
-ok   random convergence: 0.002401 (paper 0.002)
-ok   simple x minimalist mean: 0.2424 (paper 0.24)
-ok   simple x minimalist max: 0.4183 (paper 0.42)
-ok   sixth encoder overall: 0.7235 (paper 0.72)
-ok   sixth encoder flava: 0.6729 (paper 0.67)
-ok   sixth encoder openclip: 0.6878 (paper 0.69)
-ok   sixth encoder qwen: 0.739 (paper 0.74)
-ok   sixth encoder clip: 0.7497 (paper 0.75)
-ok   sixth encoder align: 0.759 (paper 0.76)
-ok   sixth encoder siglip2: 0.803 (paper 0.8)
-ok   specificity own: 0.347 (paper 0.35)
-ok   specificity foreign: 0.2773 (paper 0.28)
-ok   specificity CL: 0.635 (paper 0.63)
-ok   ensemble affective: 0.5977 (paper 0.598)
-ok   ensemble irrelevant: 0.2945 (paper 0.294)
-ok   ensemble geometric: 0.6709 (paper 0.671)
-ok   LOO pair min: 0.3453 (paper 0.345)
-ok   LOO pair max: 0.3735 (paper 0.373)
-ok   LOO category min: 0.3454 (paper 0.345)
-ok   LOO category max: 0.3764 (paper 0.376)
-ok   admission suitable: 42 (paper 42)
-ok   admission provisional: 13 (paper 13)
-ok   admission withheld: 23 (paper 23)
+[check] code vs paper
+                                         code    paper
+tier mean geometric                    0.4411    0.441
+tier mean affective                    0.3642    0.364
+tier mean irrelevant                   0.1349    0.135
+CL affective > irrelevant              0.9062    0.906
+KS affective > irrelevant               0.704      0.7
+CL geometric > irrelevant              0.9494    0.949
+KS geometric > irrelevant              0.8093     0.81
+CL geometric > affective               0.6581    0.658
+KS geometric > affective               0.3311     0.33
+CLIP-OpenCLIP                          0.3375     0.34
+SigLIP2-Qwen                             0.47     0.47
+affective without OpenCLIP             0.3785     0.38
+shared core min (bookshelf)             0.208     0.21
+shared core max (jar)                  0.5101     0.51
+full vocabulary min                    0.2575     0.26
+full vocabulary max                    0.5287     0.53
+shared core vs full rho                0.7091     0.71
+axis minimalist→ornate                 0.5298     0.53
+axis elegant→messy                     0.3868     0.39
+axis luxurious→cheap                   0.3016      0.3
+axis masculine→feminine                0.2362     0.24
+axis natural→artificial                0.1394     0.14
+mean reliability                       0.7614     0.76
+reliability bookshelf                  0.6192     0.62
+reliability jar                        0.8881     0.89
+reliability vs raw                     0.4667     0.47
+reliability vs corrected                0.103      0.1
+corrected min                          0.3149     0.31
+corrected max                          0.5772     0.58
+Table 2 corrected geometric            0.5484    0.548
+Table 2 corrected affective            0.4644    0.464
+Table 2 corrected irrelevant           0.1841    0.184
+alignment geometric                    0.7816     0.78
+alignment affective                    0.7196     0.72
+alignment irrelevant                   0.2369     0.24
+partial alignment affective             0.471     0.47
+partial alignment geometric            0.5313     0.53
+partial alignment irrelevant           0.1473     0.15
+within-category min (all tiers)        0.6594     0.66
+within-category max (all tiers)        0.8689     0.87
+within-category affective median       0.7917     0.79
+random rho                           -0.05176    -0.05
+random p                               0.6527     0.65
+random convergence                   0.002401    0.002
+simple x minimalist mean               0.2424     0.24
+simple x minimalist max                0.4183     0.42
+sixth encoder overall                  0.7235     0.72
+sixth encoder flava                    0.6729     0.67
+sixth encoder openclip                 0.6878     0.69
+sixth encoder qwen                      0.739     0.74
+sixth encoder clip                     0.7497     0.75
+sixth encoder align                     0.759     0.76
+sixth encoder siglip2                   0.803      0.8
+specificity own                         0.347     0.35
+specificity foreign                    0.2773     0.28
+specificity CL                          0.635     0.63
+ensemble affective                     0.5977    0.598
+ensemble irrelevant                    0.2945    0.294
+ensemble geometric                     0.6709    0.671
+LOO pair min                           0.3453    0.345
+LOO pair max                           0.3735    0.373
+LOO category min                       0.3454    0.345
+LOO category max                       0.3764    0.376
+admission suitable                         42       42
+admission provisional                      13       13
+admission withheld                         23       23
 
 66/66 match

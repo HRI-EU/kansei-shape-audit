@@ -37,13 +37,13 @@ def check(name: str, value: float, paper: float, decimals: int) -> None:
 
 df = an.load_table()
 tm = an.tier_means(df)
-out("== Tier means (Sec. 4.1)")
+out("[4.1] tier means")
 out(tm.round(3).to_string())
 for t, v in [("geometric", 0.441), ("affective", 0.364), ("irrelevant", 0.135)]:
     check(f"tier mean {t}", tm[t], v, 3)
 
 cmp = an.tier_comparisons(df)
-out("\n== Tier comparisons")
+out("\n[4.1] tier comparisons")
 out(cmp.round(3).to_string(index=False))
 for i, (cl, ks) in enumerate([(0.906, 0.70), (0.949, 0.81), (0.658, 0.33)]):
     check(f"CL {cmp.comparison[i]}", cmp.CL[i], cl, 3)
@@ -53,7 +53,7 @@ geo_axes = df[df.tier == "geometric"].groupby("pair").conv.mean().sort_values()
 out(f"\nweakest geometric axis: {geo_axes.index[0]} {geo_axes.iloc[0]:.3f}")
 
 mat = an.encoder_matrix(df)
-out("\n== Encoder agreement, affective axes (App. A)")
+out("\n[App. A] encoder agreement, affective axes")
 out(mat.round(2).to_string())
 off = mat.values[np.triu_indices(len(mat), 1)]
 out(f"mean {off.mean():.3f}")
@@ -63,7 +63,7 @@ check("CLIP-OpenCLIP", mat.loc["clip", "openclip"], 0.34, 2)
 check("SigLIP2-Qwen", mat.loc["siglip2", "qwen"], 0.47, 2)
 check("affective without OpenCLIP", without["affective"], 0.38, 2)
 
-out("\n== Encoder subsets")
+out("\n[4.1] encoder subsets")
 for label, sub in [
     ("SigLIP2 + Qwen", ["siglip2", "qwen"]),
     ("CLIP, OpenCLIP, FLAVA", ["clip", "openclip", "flava"]),
@@ -75,7 +75,7 @@ an.k_subsets(df).to_csv(RESULTS_DIR / "k_subsets.csv", index=False)
 
 cats = an.categories(df)
 cats.to_csv(RESULTS_DIR / "categories.csv", index=False)
-out("\n== Categories (Sec. 4.2, Fig. 3)")
+out("\n[4.2] categories (Fig. 3)")
 out(cats.round(3).to_string(index=False))
 r = spearmanr(cats.shared_core, cats.full_vocab).correlation
 out(f"shared core vs full vocabulary: rho = {r:.2f}")
@@ -88,7 +88,7 @@ check("shared core vs full rho", r, 0.71, 2)
 aff = df[df.tier == "affective"]
 per_axis = aff.groupby("pair").conv.agg(["mean", "size"]).sort_values("mean", ascending=False)
 per_axis.to_csv(RESULTS_DIR / "affective_axes.csv")
-out("\n== Affective axes, mean over categories")
+out("\n[4.2] affective axes, mean over categories")
 out(per_axis.round(3).to_string())
 for pair, v in [
     ("minimalist→ornate", 0.53),
@@ -102,7 +102,7 @@ for pair, v in [
 rel = an.reliability()
 df["conv_dis"] = an.disattenuated(df, rel)
 rc = an.reliability_by_category(df, rel)
-out("\n== Split-half reliability by category")
+out("\n[4.2] split-half reliability")
 out(rc.round(3).to_string())
 r_raw = spearmanr(rc.reliability, rc.conv).correlation
 r_dis = spearmanr(rc.reliability, rc.conv_dis).correlation
@@ -119,14 +119,14 @@ t2 = (
     .mean()
     .reindex(["geometric", "affective", "irrelevant"])
 )
-out("\n== Table 2")
+out("\n[Table 2] disattenuated convergence")
 out(t2.round(3).to_string())
 for t, v in [("geometric", 0.548), ("affective", 0.464), ("irrelevant", 0.184)]:
     check(f"Table 2 corrected {t}", t2.loc[t, "conv_dis"], v, 3)
 
 al = an.alignment(df)
 al.drop(columns="S").to_csv(RESULTS_DIR / "alignment.csv", index=False)
-out("\n== Variation-subspace alignment (Sec. 4.3)")
+out("\n[4.3] alignment")
 for t, v in [("geometric", 0.78), ("affective", 0.72), ("irrelevant", 0.24)]:
     s = al[al.tier == t]
     rho, p = spearmanr(s.A_p, s.conv)
@@ -177,18 +177,18 @@ check("random p", p, 0.65, 2)
 check("random convergence", rnd.conv.mean(), 0.002, 3)
 
 gv = cats.set_index("category")[["geometric", "full_vocab"]]
-out("\n== Geometric vs affective by category")
+out("\n[4.3] geometric vs affective per category")
 out(gv.round(2).to_string())
 
 ortho, overlap = an.orthogonality()
-out("\n== Table 3")
+out("\n[Table 3] direction orthogonality")
 out(ortho.round(2).to_string())
 out(f"simple-complex x minimalist-ornate: mean {overlap['mean']:.2f}, max {overlap['max']:.2f}")
 check("simple x minimalist mean", overlap["mean"], 0.24, 2)
 check("simple x minimalist max", overlap["max"], 0.42, 2)
 
 overall, per = an.sixth_encoder(df)
-out("\n== Table 4")
+out("\n[Table 4] sixth-encoder prediction")
 out(per.round(2).to_string())
 out(f"overall {overall:.2f}")
 check("sixth encoder overall", overall, 0.72, 2)
@@ -202,7 +202,7 @@ for enc, v in [
 ]:
     check(f"sixth encoder {enc}", per[enc], v, 2)
 
-out("\n== Object specificity (Sec. 4.4)")
+out("\n[4.4] object specificity")
 spec = an.specificity()
 for rule, table in spec.items():
     out(f"{rule}:\n{table.round(3).to_string(index=False)}")
@@ -213,7 +213,7 @@ check("specificity CL", s.CL, 0.63, 2)
 
 ens = an.ensembles(df)
 ens.to_csv(RESULTS_DIR / "ensembles.csv", index=False)
-out("\n== Encoder ensembles")
+out("\n[4.4] encoder ensembles")
 out(ens.round(3).to_string(index=False))
 e3 = ens[ens.k == 3].set_index("tier")
 check("ensemble affective", e3.loc["affective", "split_agreement"], 0.598, 3)
@@ -221,7 +221,7 @@ check("ensemble irrelevant", e3.loc["irrelevant", "split_agreement"], 0.294, 3)
 check("ensemble geometric", e3.loc["geometric", "split_agreement"], 0.671, 3)
 
 loo = an.leave_one_out(df)
-out("\n== Leave-one-out")
+out("\n[4.4] leave-one-out")
 out(loo.round(3).to_string(index=False))
 la = loo.set_index("tier")
 check("LOO pair min", la.loc["affective", "pair_min"], 0.345, 3)
@@ -231,12 +231,13 @@ check("LOO category max", la.loc["affective", "cat_max"], 0.376, 3)
 
 ranked = pd.read_csv(RESULTS_DIR / "affective_controls.csv")
 counts = ranked.status_null_p95.value_counts()
-out(f"\n== Admission rule: {counts.to_dict()}")
+out(f"\n[5.1] admission rule: {counts.to_dict()}")
 for k, v in [("suitable", 42), ("provisional", 13), ("withheld", 23)]:
     check(f"admission {k}", counts.get(k, 0), v, 0)
 
-out("\n== Check against the paper")
+out("\n[check] code vs paper")
+out(f"{'':<36} {'code':>8} {'paper':>8}")
 for name, value, paper, ok in checks:
-    out(f"{'ok  ' if ok else 'DIFF'} {name}: {value:.4g} (paper {paper})")
+    out(f"{name:<36} {value:>8.4g} {paper:>8} {'' if ok else 'DIFF'}".rstrip())
 out(f"\n{sum(c[3] for c in checks)}/{len(checks)} match")
 (RESULTS_DIR / "paper_numbers.txt").write_text("\n".join(lines) + "\n")

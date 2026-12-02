@@ -236,7 +236,7 @@ def alignment(df: pd.DataFrame) -> pd.DataFrame:
         per_enc = {}
         for enc in ENCODERS:
             X = data.object_embeddings(enc, cat)
-            pca = PCA(n_components=K_PCS).fit(X - X.mean(0))
+            pca = PCA(n_components=K_PCS, svd_solver="full").fit(X - X.mean(0))
             dirs = data.directions(enc, cat)
             per_enc[enc] = (X, pca.components_, pca.explained_variance_ratio_, dirs)
         for pair in df[df.category == cat].pair:
@@ -271,7 +271,9 @@ def random_directions(n_per_category: dict[str, int], seed: int = 42) -> pd.Data
     rows = []
     for cat in CATEGORIES:
         X = {e: data.object_embeddings(e, cat) for e in ENCODERS}
-        pca = {e: PCA(n_components=K_PCS).fit(X[e] - X[e].mean(0)) for e in ENCODERS}
+        pca = {
+            e: PCA(n_components=K_PCS, svd_solver="full").fit(X[e] - X[e].mean(0)) for e in ENCODERS
+        }
         for _ in range(n_per_category[cat]):
             d = {e: data.unit(rng.normal(size=X[e].shape[1])) for e in ENCODERS}
             ap = np.mean(
