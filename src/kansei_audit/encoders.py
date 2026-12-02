@@ -207,6 +207,7 @@ class QwenEmbedding(Encoder):
         self.model = AutoModel.from_pretrained(self.model_id, trust_remote_code=True, dtype=dtype)
         self.model = self.model.to(self.device)
         self.processor = AutoProcessor.from_pretrained(self.model_id, trust_remote_code=True)
+        self.processor.tokenizer.padding_side = "right"
 
     def embed(self, messages: list[list[dict]]) -> np.ndarray:
         texts = [
